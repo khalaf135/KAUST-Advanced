@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Neural Network Data Types</title>
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+        }
+
+        .visualization {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .pixel-grid {
+            display: grid;
+            gap: 2px;
+            margin: 10px 0;
+        }
+
+        .pixel {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .channel {
+            margin: 10px 0;
+            position: relative;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #fafafa;
+        }
+
+        .channel-label {
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            background: #fff;
+            padding: 2px 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .conv-controls {
+            margin: 20px 0;
+        }
+
+        .conv-controls label {
+            margin-right: 20px;
+        }
+
+        .kernel {
+            background-color: rgba(255, 165, 0, 0.2) !important;
+            border: 2px solid orange;
+        }
+
+        .kernel.overlap {
+            background-color: rgba(255, 165, 0, 0.4) !important;
+        }
+
+        .channel-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .channel-side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .channel-combined {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #ddd;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Neural Network Data Types</h1>
+
+        <!-- Tabular Data Section -->
+        <div class="section">
+            <h2>1️⃣ Tabular Data (Structured Data)</h2>
+            <div class="visualization">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sample ID</th>
+                            <th>Feature 1</th>
+                            <th>Feature 2</th>
+                            <th>Feature 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>0.5</td>
+                            <td>0.8</td>
+                            <td>0.2</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>0.3</td>
+                            <td>0.6</td>
+                            <td>0.9</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>0.7</td>
+                            <td>0.4</td>
+                            <td>0.1</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Shape: (batch_size=3, features=3)</p>
+            </div>
+        </div>
+
+        <!-- Image Data Section -->
+        <div class="section">
+            <h2>2️⃣ Image Data (Computer Vision)</h2>
+            <p>Shape: <code>(1, 3, 4, 4)</code><br>
+                Channels shown separately (stacked vertically) →
+            </p>
+            <div class="channel-side">
+                <!-- R Channel -->
+                <div class="channel">
+                    <div class="channel-label">R</div>
+                    <div class="pixel-grid" style="grid-template-columns: repeat(4, 30px);">
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.6)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.3)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.2)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.1)">0.1</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.5)">0.8</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.2)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.3)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.7)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.4)">0.6</div>
+                        <div class="pixel" style="background-color: rgba(255,0,0,0.2)">0.2</div>
+                    </div>
+                </div>
+                <!-- G Channel -->
+                <div class="channel">
+                    <div class="channel-label">G</div>
+                    <div class="pixel-grid" style="grid-template-columns: repeat(4, 30px);">
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.6)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.3)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.2)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.1)">0.1</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.5)">0.8</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.2)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.3)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.7)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.4)">0.6</div>
+                        <div class="pixel" style="background-color: rgba(0,255,0,0.2)">0.2</div>
+                    </div>
+                </div>
+                <!-- B Channel -->
+                <div class="channel">
+                    <div class="channel-label">B</div>
+                    <div class="pixel-grid" style="grid-template-columns: repeat(4, 30px);">
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.6)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.3)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.2)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.2)">0.2</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.1)">0.1</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.5)">0.8</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.4)">0.7</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.3)">0.5</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.2)">0.4</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.3)">0.3</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.7)">0.9</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.4)">0.6</div>
+                        <div class="pixel" style="background-color: rgba(0,0,255,0.2)">0.2</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Convolution Section -->
+        <div class="section">
+            <h2>🔄 Convolution Operations</h2>
+            <div class="conv-controls">
+                <button onclick="stepKernel()">Step Kernel →</button>
+                <label>Kernel:
+                    <select id="kernelSize" onchange="resetConvolution()">
+                        <option value="3">3x3</option>
+                        <option value="2">2x2</option>
+                    </select>
+                </label>
+                <label>Stride:
+                    <select id="stride" onchange="resetConvolution()">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </label>
+                <label>Padding:
+                    <select id="padding" onchange="resetConvolution()">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </select>
+                </label>
+                <label>Input Size:
+                    <input type="number" id="inputSize" value="8" min="1" onchange="resetConvolution()">
+                </label>
+            </div>
+
+            <div class="visualization">
+                <div class="pixel-grid" id="convGrid"></div>
+                <p id="outputInfo">Output shape: </p>
+            </div>
+        </div>
+
+        <!-- Max Pooling Section -->
+        <div class="section">
+            <h2>4️⃣ Max Pooling</h2>
+            <p>
+                Max pooling
+            </p>
+
+            <div class="conv-controls">
+                <label>Pooling Window:
+                    <select id="poolWindow" onchange="resetPooling()">
+                        <option value="2">2x2</option>
+                        <option value="3">3x3</option>
+                    </select>
+                </label>
+                <label>Stride:
+                    <select id="poolStride" onchange="resetPooling()">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </label>
+                <label>Padding:
+                    <select id="poolPadding" onchange="resetPooling()">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </select>
+                </label>
+                <label>Input Size:
+                    <input type="number" id="poolInputSize" value="8" min="1" onchange="resetPooling()">
+                </label>
+                <button onclick="performPooling()">Apply Max Pooling</button>
+            </div>
+
+            <div class="visualization">
+                <h3>Input Grid</h3>
+                <div class="pixel-grid" id="poolInputGrid"></div>
+                <p id="poolInputInfo"></p>
+            </div>
+            <div class="visualization">
+                <h3>Pooled Output</h3>
+                <div class="pixel-grid" id="poolOutputGrid"></div>
+                <p id="poolOutputInfo"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Convolution Functions ---
+        let currentStep = 0;
+        let positions = [];
+
+        function resetConvolution() {
+            currentStep = 0;
+            initConvGrid();
+            updateConvolution();
+        }
+
+        function stepKernel() {
+            if (currentStep < positions.length - 1) currentStep++;
+            else currentStep = 0;
+            updateConvolution();
+        }
+
+        // Initialize the convolution grid based on chosen input size and padding.
+        function initConvGrid() {
+            const convGrid = document.getElementById('convGrid');
+            convGrid.innerHTML = ''; // Clear previous grid
+            const inputSize = parseInt(document.getElementById('inputSize').value);
+            const padding = parseInt(document.getElementById('padding').value);
+            const paddedInputSize = inputSize + 2 * padding;
+            convGrid.style.gridTemplateColumns = `repeat(${paddedInputSize}, 30px)`;
+
+            for (let row = 0; row < paddedInputSize; row++) {
+                for (let col = 0; col < paddedInputSize; col++) {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'pixel';
+                    pixel.id = `pixel-${row}-${col}`;
+                    // Mark padding cells with a distinct style.
+                    if (
+                        row < padding ||
+                        row >= (inputSize + padding) ||
+                        col < padding ||
+                        col >= (inputSize + padding)
+                    ) {
+                        pixel.textContent = '';
+                        pixel.style.backgroundColor = '#eee';
+                        pixel.style.border = '1px dashed #bbb';
+                    } else {
+                        pixel.textContent = (Math.random() * 0.9 + 0.1).toFixed(1);
+                    }
+                    convGrid.appendChild(pixel);
+                }
+            }
+        }
+
+        function updateConvolution() {
+            const kSize = parseInt(document.getElementById('kernelSize').value);
+            const stride = parseInt(document.getElementById('stride').value);
+            const padding = parseInt(document.getElementById('padding').value);
+            const inputSize = parseInt(document.getElementById('inputSize').value);
+            const paddedInputSize = inputSize + 2 * padding;
+            // Compute output size using the padded grid dimensions.
+            const outputSize = Math.floor((paddedInputSize - kSize) / stride) + 1;
+            document.getElementById('outputInfo').textContent =
+                `Output shape: ${outputSize} x ${outputSize}`;
+
+            // Generate kernel positions on the padded grid.
+            positions = [];
+            for (let y = 0; y <= paddedInputSize - kSize; y += stride) {
+                for (let x = 0; x <= paddedInputSize - kSize; x += stride) {
+                    positions.push({ y, x });
+                }
+            }
+
+            // Clear previous kernel highlights.
+            for (let row = 0; row < paddedInputSize; row++) {
+                for (let col = 0; col < paddedInputSize; col++) {
+                    const pixel = document.getElementById(`pixel-${row}-${col}`);
+                    pixel.classList.remove('kernel', 'overlap');
+                }
+            }
+
+            // Highlight the current kernel window.
+            const pos = positions[currentStep];
+            for (let ky = 0; ky < kSize; ky++) {
+                for (let kx = 0; kx < kSize; kx++) {
+                    const row = pos.y + ky;
+                    const col = pos.x + kx;
+                    if (row < paddedInputSize && col < paddedInputSize) {
+                        const pixel = document.getElementById(`pixel-${row}-${col}`);
+                        if (pixel.classList.contains('kernel')) {
+                            pixel.classList.add('overlap');
+                        } else {
+                            pixel.classList.add('kernel');
+                        }
+                    }
+                }
+            }
+        }
+
+        // --- Max Pooling Functions ---
+        let poolInputData = [];
+
+        function resetPooling() {
+            poolInputData = [];
+            const poolInputGrid = document.getElementById('poolInputGrid');
+            poolInputGrid.innerHTML = '';
+            const inputSize = parseInt(document.getElementById('poolInputSize').value);
+            const padding = parseInt(document.getElementById('poolPadding').value);
+            const paddedInputSize = inputSize + 2 * padding;
+            poolInputGrid.style.gridTemplateColumns = `repeat(${paddedInputSize}, 30px)`;
+
+            // Generate input grid for pooling.
+            for (let row = 0; row < paddedInputSize; row++) {
+                let rowData = [];
+                for (let col = 0; col < paddedInputSize; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'pixel';
+                    // For padding cells, assign a very low value.
+                    if (row < padding || row >= (inputSize + padding) || col < padding || col >= (inputSize + padding)) {
+                        rowData.push(-Infinity);
+                        cell.textContent = '';
+                        cell.style.backgroundColor = '#eee';
+                        cell.style.border = '1px dashed #bbb';
+                    } else {
+                        let val = (Math.random() * 0.9 + 0.1).toFixed(1);
+                        let numVal = parseFloat(val);
+                        rowData.push(numVal);
+                        cell.textContent = val;
+                    }
+                    poolInputGrid.appendChild(cell);
+                }
+                poolInputData.push(rowData);
+            }
+            document.getElementById('poolInputInfo').textContent = `Input shape: (${paddedInputSize} x ${paddedInputSize})`;
+            // Clear previous pooling output.
+            document.getElementById('poolOutputGrid').innerHTML = '';
+            document.getElementById('poolOutputInfo').textContent = '';
+        }
+
+        function performPooling() {
+            const poolWindow = parseInt(document.getElementById('poolWindow').value);
+            const stride = parseInt(document.getElementById('poolStride').value);
+            const inputSize = parseInt(document.getElementById('poolInputSize').value);
+            const padding = parseInt(document.getElementById('poolPadding').value);
+            const paddedInputSize = inputSize + 2 * padding;
+            const outputSize = Math.floor((paddedInputSize - poolWindow) / stride) + 1;
+
+            const poolOutputGrid = document.getElementById('poolOutputGrid');
+            poolOutputGrid.innerHTML = '';
+            poolOutputGrid.style.gridTemplateColumns = `repeat(${outputSize}, 30px)`;
+
+            for (let i = 0; i < outputSize; i++) {
+                for (let j = 0; j < outputSize; j++) {
+                    let maxVal = -Infinity;
+                    let startRow = i * stride;
+                    let startCol = j * stride;
+                    for (let r = 0; r < poolWindow; r++) {
+                        for (let c = 0; c < poolWindow; c++) {
+                            let rowIdx = startRow + r;
+                            let colIdx = startCol + c;
+                            if (rowIdx < paddedInputSize && colIdx < paddedInputSize) {
+                                maxVal = Math.max(maxVal, poolInputData[rowIdx][colIdx]);
+                            }
+                        }
+                    }
+                    const cell = document.createElement('div');
+                    cell.className = 'pixel';
+                    cell.textContent = maxVal.toFixed(1);
+                    poolOutputGrid.appendChild(cell);
+                }
+            }
+            document.getElementById('poolOutputInfo').textContent = `Output shape: (${outputSize} x ${outputSize})`;
+        }
+
+        window.onload = () => {
+            resetConvolution();
+            resetPooling();
+        };
+    </script>
+</body>
+
+</html>
